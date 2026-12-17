@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 node --check sd.js
 git add sd.js README.md .gitignore publish.sh
-git diff --cached --quiet || git commit -q -m "Update renderer"
+git diff --cached --quiet || git commit -q -m "Update renderer" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 git push -q origin HEAD:main
 sha=$(git rev-parse --short=12 HEAD)
 url="https://cdn.jsdelivr.net/gh/lionisakis/status-dashboard-renderer@${sha}/sd.js"
