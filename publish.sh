@@ -9,5 +9,5 @@ git push -q origin HEAD:main
 sha=$(git rev-parse --short=12 HEAD)
 url="https://cdn.jsdelivr.net/gh/lionisakis/status-dashboard-renderer@${sha}/sd.js"
 for i in 1 2 3 4 5 6; do curl -fsS -o /dev/null "$url" && break; sleep 5; done
-echo "$url" > url.txt
+echo "$url $(shasum -a 256 sd.js | cut -d" " -f1)" > url.txt   # collect.py uses the CDN only while sd.js still has this hash
 echo "pinned: $url"
